@@ -16,11 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: Windows, os: ubuntu-latest, target: Win64 }
-          - { name: macOS, os: macos-latest, target: MacOS }
-          - { name: Android32, os: ubuntu-latest, target: Android32 }
           - { name: Android64, os: ubuntu-latest, target: Android64 }
-          - { name: iOS, os: macos-latest, target: iOS }
     name: Server API (${{ matrix.config.name }})
     runs-on: ${{ matrix.config.os }}
     continue-on-error: true
@@ -57,11 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - { name: Windows, os: ubuntu-latest, target: Win64 }
-          - { name: macOS, os: macos-latest, target: MacOS }
-          - { name: Android32, os: ubuntu-latest, target: Android32 }
           - { name: Android64, os: ubuntu-latest, target: Android64 }
-          - { name: iOS, os: macos-latest, target: iOS }
     name: GDPS Switcher (${{ matrix.config.name }})
     runs-on: ${{ matrix.config.os }}
     needs: ['server-api-package']
